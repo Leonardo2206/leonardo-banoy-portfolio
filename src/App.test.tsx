@@ -43,8 +43,9 @@ describe("portafolio renderizado", () => {
     expect(html).not.toContain("lorem ipsum");
   });
 
-  it("no muestra el enlace al CV si el PDF aún no se ha comprobado", () => {
-    expect(html).not.toContain(site.cvPath);
+  it("muestra el enlace de descarga del CV", () => {
+    expect(html).toContain(`href="${site.cvPath}"`);
+    expect(html).toContain(`download="${site.cvFileName}"`);
   });
 
   it("usa enlaces externos con rel seguro", () => {

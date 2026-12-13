@@ -2,13 +2,9 @@ import { useEffect, useState } from "react";
 import { contactCopy, profile, site } from "../data/portfolio";
 import { Icon } from "./Icon";
 
-interface ContactProps {
-  cvAvailable: boolean;
-}
-
 type CopyState = "idle" | "copied" | "error";
 
-export function Contact({ cvAvailable }: ContactProps) {
+export function Contact() {
   const [copyState, setCopyState] = useState<CopyState>("idle");
 
   useEffect(() => {
@@ -121,22 +117,20 @@ export function Contact({ cvAvailable }: ContactProps) {
               <span className="contact-link__value">{profile.location}</span>
             </div>
 
-            {cvAvailable ? (
-              <a
-                className="contact-link"
-                href={site.cvPath}
-                download={site.cvFileName}
-              >
-                <span className="contact-link__label">
-                  <Icon name="download" size={18} />
-                  CV
-                </span>
-                <span className="contact-link__value">
-                  PDF · una página
-                  <Icon name="arrow-up-right" size={15} />
-                </span>
-              </a>
-            ) : null}
+            <a
+              className="contact-link"
+              href={site.cvPath}
+              download={site.cvFileName}
+            >
+              <span className="contact-link__label">
+                <Icon name="download" size={18} />
+                CV
+              </span>
+              <span className="contact-link__value">
+                PDF · una página
+                <Icon name="arrow-up-right" size={15} />
+              </span>
+            </a>
           </div>
         </div>
       </div>

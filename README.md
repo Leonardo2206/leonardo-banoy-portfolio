@@ -91,7 +91,7 @@ npm run check:cv
 
 - Es una página A4, sin foto y sin fechas inventadas.
 - Incluye teléfono, experiencia, formación, certificaciones, idiomas y disponibilidad.
-- `src/hooks/useCvAvailable.ts` hace una petición `HEAD` y solo muestra los botones de descarga si el servidor entrega un PDF válido. Si el archivo falta, no hay enlace roto.
+- Los enlaces de descarga están siempre visibles; el PDF se valida al construir con `npm run check:cv` y `npm run check:dist`.
 - Al cambiar datos del CV, edita `scripts/cv.html` y vuelve a ejecutar `npm run cv`.
 
 ## Assets

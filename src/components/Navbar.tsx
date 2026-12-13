@@ -1,11 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icon";
 import { navItems, profile, site } from "../data/portfolio";
-interface NavbarProps {
-  cvAvailable: boolean;
-}
 
-export function Navbar({ cvAvailable }: NavbarProps) {
+export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
@@ -59,18 +56,16 @@ export function Navbar({ cvAvailable }: NavbarProps) {
         </nav>
 
         <div className="header-actions">
-          {cvAvailable ? (
-            <a
-              className="header-cv"
-              href={site.cvPath}
-              download={site.cvFileName}
-              title="Descargar CV en PDF"
-              onClick={closeMenu}
-            >
-              <Icon name="download" size={15} />
-              <span>CV</span>
-            </a>
-          ) : null}
+          <a
+            className="header-cv"
+            href={site.cvPath}
+            download={site.cvFileName}
+            title="Descargar CV en PDF"
+            onClick={closeMenu}
+          >
+            <Icon name="download" size={15} />
+            <span>CV</span>
+          </a>
           <a
             className="button button--small button--accent"
             href="#contacto"
@@ -142,16 +137,14 @@ export function Navbar({ cvAvailable }: NavbarProps) {
                 <Icon name="linkedin" size={16} /> LinkedIn
               </a>
             </div>
-            {cvAvailable ? (
-              <a
-                className="mobile-nav__cv"
-                href={site.cvPath}
-                download={site.cvFileName}
-                onClick={closeMenu}
-              >
-                <Icon name="download" size={16} /> Descargar CV
-              </a>
-            ) : null}
+            <a
+              className="mobile-nav__cv"
+              href={site.cvPath}
+              download={site.cvFileName}
+              onClick={closeMenu}
+            >
+              <Icon name="download" size={16} /> Descargar CV
+            </a>
           </div>
         </div>
       ) : null}

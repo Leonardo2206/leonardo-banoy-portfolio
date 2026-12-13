@@ -8,18 +8,14 @@ import { Navbar } from "./components/Navbar";
 import { Projects } from "./components/Projects";
 import { Skills } from "./components/Skills";
 import { Trajectory } from "./components/Trajectory";
-import { site } from "./data/portfolio";
-import { useCvAvailable } from "./hooks/useCvAvailable";
 
 export default function App() {
-  const cvAvailable = useCvAvailable(site.cvPath);
-
   return (
     <>
       <a className="skip-link" href="#contenido">
         Saltar al contenido
       </a>
-      <Navbar cvAvailable={cvAvailable} />
+      <Navbar />
       <main id="contenido" className="site-main" tabIndex={-1}>
         <Hero />
         <About />
@@ -28,7 +24,7 @@ export default function App() {
         <Education />
         <Experience />
         <Trajectory />
-        <Contact cvAvailable={cvAvailable} />
+        <Contact />
       </main>
       <Footer />
     </>
